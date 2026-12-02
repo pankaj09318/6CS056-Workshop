@@ -15,11 +15,8 @@ class Course extends Model
         'is_active',
     ];
 
-    protected function casts(): array
+    public function user()
     {
-        return [
-            'is_active' => 'boolean',
-            'fee' => 'decimal:2',
-        ];
+        return $this->belongsTo(User::class);
     }
 }
